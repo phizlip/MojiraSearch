@@ -112,8 +112,8 @@ def upsert_issue(conn: sqlite3.Connection, issue: dict, indexed: bool, http_stat
     now = _now_iso()
 
     labels = json.dumps(issue.get("labels") or [])
-    fix_versions = json.dumps(issue.get("fixVersions") or [])
-    affected_versions = json.dumps(issue.get("affectedVersions") or [])
+    fix_versions = json.dumps(issue.get("fix_versions") or [])
+    affected_versions = json.dumps(issue.get("affected_versions") or [])
 
     with transaction(conn):
         conn.execute(
@@ -153,7 +153,7 @@ def upsert_issue(conn: sqlite3.Connection, issue: dict, indexed: bool, http_stat
                 labels,
                 fix_versions,
                 affected_versions,
-                issue.get("confirmationStatus"),
+                issue.get("confirmation_status"),
                 issue.get("snippet"),
             ),
         )

@@ -77,7 +77,7 @@ def _normalize_jira_direct(raw: dict) -> dict:
     shape that parser.py / worker.py expect (same as mojira.dev/api/v1/issues/<key>).
 
     Custom field IDs verified against misode-investigation/api/public.go:
-        customfield_10054  -> confirmationStatus
+        customfield_10054  -> confirmation_status
         customfield_10055  -> category (multi-select)
         customfield_10049  -> mojangPriority
         customfield_10050  -> ado
@@ -186,10 +186,10 @@ def _normalize_jira_direct(raw: dict) -> dict:
         "created_date": fields.get("created", ""),
         "updated_date": fields.get("updated", ""),
         "resolutionDate": fields.get("resolutiondate", ""),
-        "affectedVersions": _name_list(fields.get("versions")),
-        "fixVersions": _name_list(fields.get("fixVersions")),
+        "affected_versions": _name_list(fields.get("versions")),
+        "fix_versions": _name_list(fields.get("fixVersions")),
         "components": _name_list(fields.get("components")),
-        "confirmationStatus": _select_value(fields.get("customfield_10054")),
+        "confirmation_status": _select_value(fields.get("customfield_10054")),
         "category": category,
         "mojangPriority": _select_value(fields.get("customfield_10049")),
         "ado": fields.get("customfield_10050", "") or "",

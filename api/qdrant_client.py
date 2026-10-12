@@ -91,9 +91,9 @@ def upsert_issues(issues: List[Dict[str, Any]], vectors: List[List[float]]) -> N
             "link": f"https://bugs.mojang.com/browse/{project}/issues/{key}",
             "snippet": issue.get("snippet", ""),
             "labels": issue.get("labels") or [],
-            "fix_versions": issue.get("fixVersions") or [],
-            "affected_versions": issue.get("affectedVersions") or [],
-            "confirmation_status": issue.get("confirmationStatus", ""),
+            "fix_versions": issue.get("fix_versions") or [],
+            "affected_versions": issue.get("affected_versions") or [],
+            "confirmation_status": issue.get("confirmation_status", ""),
         }
         
         point_id = _key_to_uuid(key)

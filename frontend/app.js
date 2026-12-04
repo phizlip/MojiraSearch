@@ -1,4 +1,5 @@
 const API_BASE = '/api';
+const PROJECT_PORTAL_IDS = { MC: 2, MCPE: 6, MCD2: 2050, MCL: 7, REALMS: 9, WEB: 10, BDS: 4 };
 
 const searchInput = document.getElementById('searchInput');
 const projectSelect = document.getElementById('projectSelect');
@@ -21,9 +22,11 @@ window.onload = () => {
 
 function getIssueUrl(key) {
     const tracker = openWith.value;
-    if (tracker === 'bugs_legacy') return `https://bugs-legacy.mojang.com/browse/${key}`;
-    if (tracker === 'bugs')        return `https://bugs.mojang.com/browse/${key.split('-')[0]}/issues/${key}`;
-    if (tracker === 'report')      return `https://report.bugs.mojang.com/servicedesk/customer/portal/2/${key}`;
+    if (tracker === 'bugs')        return `https://bugs.mojang.com/browse/${key}`;
+    if (tracker === 'report') {
+        const portalId = PROJECT_PORTAL_IDS[key.split('-')[0]];
+        if (portalId) return `https://report.bugs.mojang.com/servicedesk/customer/portal/${portalId}/${key}`;
+    }
     if (tracker === 'atlassian')   return `https://mojira.atlassian.net/browse/${key}`;
     return `https://mojira.dev/${key}`;
 }

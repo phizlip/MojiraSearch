@@ -27,7 +27,8 @@ source venv/bin/activate
 uvicorn api.main:app --host 0.0.0.0 --port 8000
 ```
 
-MojiraSearch will run on port 8000. Building the initial index may take a very long time.
+> [!WARNING]
+> Building the initial index can take a long time. Indexing speed depends on the number of issues, the fetch rate limits and concurrency in `.env`, and how quickly your device runs the embedding model.
 
 ## Credits
 

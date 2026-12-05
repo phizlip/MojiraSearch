@@ -14,13 +14,14 @@ load_dotenv()
 
 from fastapi import FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import StreamingResponse
+from fastapi.responses import StreamingResponse, FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
 from api.qdrant_client import init_collection, search, get_similar
 from indexer.embedder import embed_query
 from indexer.db import DB_PATH
+from api.indexing_status import build_indexing_status
 
 logger = logging.getLogger(__name__)
 
@@ -215,6 +216,20 @@ async def status_stream():
             "Connection": "keep-alive",
         },
     )
+
+
+@app.get("/api/indexing-status")
+def indexing_status():
+    try:
+        return JSONResponse(build_indexing_status(DB_PATH), headers={"Cache-Control": "no-store"})
+    except (sqlite3.Error, OSError):
+        logger.exception("Indexing status unavailable")
+        raise HTTPException(status_code=503, detail="Indexing status is temporarily unavailable")
+
+
+@app.get("/queue", include_in_schema=False)
+def indexing_page():
+    return FileResponse("frontend/queue.html")
 
 
 app.mount("/", StaticFiles(directory="frontend", html=True), name="frontend")

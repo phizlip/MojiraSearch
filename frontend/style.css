@@ -274,3 +274,35 @@ input::placeholder {
         gap: 0.5rem;
     }
 }
+
+.footer-links {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.footer-links a,
+.indexing-page a {
+    color: inherit;
+}
+
+.queue-home { text-decoration: none; }
+.indexing-page h2, .indexing-page table { font-size: 0.85rem; }
+.indexing-page h2 { font-weight: normal; margin: 2rem 0 0.75rem; }
+.status-table-scroll { overflow-x: auto; margin: 1rem 0; }
+.indexing-page table { width: 100%; min-width: 400px; border-collapse: collapse; }
+.indexing-page th, .indexing-page td {
+    padding: 0.6rem 0.75rem;
+    text-align: left;
+    vertical-align: top;
+}
+.indexing-page th { font-weight: normal; white-space: nowrap; }
+.indexing-page th:first-child, .indexing-page td:first-child { padding-left: 0; }
+.queue-table th:nth-child(4), .queue-table td:nth-child(4) { text-align: right; }
+.indexing-page time { white-space: nowrap; }
+#queueError { color: #b42318; }
+.indexing-page :focus-visible, .footer-links a:focus-visible { outline: 2px solid var(--fg); outline-offset: 3px; }
+@media (max-width: 600px) {
+    .indexing-page { padding-bottom: 6rem; }
+    .page-footer { gap: 0.5rem 1rem; flex-wrap: wrap; padding-inline: 1rem; }
+}

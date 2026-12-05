@@ -73,6 +73,8 @@ def open_db(path: str = DB_PATH) -> sqlite3.Connection:
     conn.execute("PRAGMA journal_mode=WAL")
     conn.execute("PRAGMA foreign_keys=ON")
     conn.executescript(SCHEMA)
+    from indexer.queue import SCHEMA as QUEUE_SCHEMA
+    conn.executescript(QUEUE_SCHEMA)
     conn.commit()
 
     # Add missing columns for existing databases.

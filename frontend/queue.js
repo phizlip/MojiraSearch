@@ -51,6 +51,7 @@ async function refresh() {
             r => r.state === 'processing' ? (stale ? 'Stale' : 'Processing') : r.state === 'retry' ? 'Retry' : 'Pending',
             r => r.reason, r => r.failures, r => time(r.queued_at), r => time(r.retry_at)]);
         rows('recentRows', data.recent, [issue, r => r.reason, r => time(r.indexed_at)]);
+        byId('queueTable').hidden = work.length === 0;
         byId('queueError').hidden = true;
     } catch (error) {
         byId('queueError').textContent = error.name === 'AbortError' ? 'Timeout' : error.message;

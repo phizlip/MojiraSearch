@@ -11,9 +11,9 @@
     <div class="container">
         <h1><a class="queue-home" href="/">MojiraSearch</a></h1>
         <main>
-            <div class="status-table-scroll" tabindex="0" role="region" aria-label="Queue">
+            <p id="queueError" role="alert" hidden></p>
+            <div id="queueTable" class="status-table-scroll" tabindex="0" role="region" aria-label="Queue" hidden>
                 <table class="queue-table">
-                    <caption id="queueError" role="alert" hidden></caption>
                     <thead><tr>
                         <th scope="col">Key</th>
                         <th scope="col">Status</th>
